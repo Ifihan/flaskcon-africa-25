@@ -4,6 +4,7 @@
 <br>
 <h3>Method 1: Deploy via gcloud CLI</h3>
 
+<br>
 <h4>10.1.1 Build and Push Container</h4>
 <div class="code-block">
     <button class="copy-btn">Copy</button>
@@ -11,10 +12,11 @@
 </div>
 <p><strong>Note:</strong> Replace YOUR_PROJECT_ID with your actual project ID.</p>
 
+<br>
 <h4>10.1.2 Deploy to Cloud Run</h4>
 <div class="code-block expandable collapsed">
     <button class="copy-btn">Copy</button>
-    <pre><code>gcloud run deploy meeting-notes-transcriber \
+    <pre><code>gcloud run deploy meeting-notes-generator \
   --image gcr.io/YOUR_PROJECT_ID/meeting-notes-app \
   --platform managed \
   --region us-central1 \
@@ -25,10 +27,11 @@
 </div>
 <button class="expand-btn">Show More ▼</button>
 
+<br>
 <h4>10.1.3 Get Your URL</h4>
 <p>After deployment, the CLI will output a URL like:</p>
 <div class="code-block">
-    <pre><code>https://meeting-notes-transcriber-xxxxx.run.app</code></pre>
+    <pre><code>https://meeting-notes-generator-xxxxx.run.app</code></pre>
 </div>
 
 <hr style="margin: 40px 0; border: none; border-top: 2px solid #e0e0e0;">
@@ -36,32 +39,48 @@
 <br>
 <h3>Method 2: Deploy via Cloud Run UI</h3>
 
-<h4>10.2.1 Build Container Image</h4>
-<p>First, build and push your container to Google Container Registry:</p>
-<div class="code-block">
-    <button class="copy-btn">Copy</button>
-    <pre><code>gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/meeting-notes-app</code></pre>
-</div>
-
-<h4>10.2.2 Open Cloud Run Console</h4>
+<br>
+<h4>10.2.1 Open Cloud Run Console</h4>
 <p>Visit the <a href="https://console.cloud.google.com/run" target="_blank" rel="noopener">Cloud Run Console</a></p>
 
-<h4>10.2.3 Create New Service</h4>
+<br>
+<h4>10.2.2 Create New Service</h4>
 <ol>
     <li>Click <strong>"CREATE SERVICE"</strong></li>
-    <li>Select <strong>"Deploy one revision from an existing container image"</strong></li>
-    <li>Click <strong>"SELECT"</strong> and choose your image: <code>gcr.io/YOUR_PROJECT_ID/meeting-notes-app</code></li>
+    <li>Select <strong>"Continuously deploy from a repository (source or function)"</strong></li>
+    <li>Click <strong>"SET UP WITH CLOUD BUILD"</strong></li>
 </ol>
 
-<h4>10.2.4 Configure Service</h4>
+<br>
+<h4>10.2.3 Connect to GitHub</h4>
+<ol>
+    <li>In the source repository section, select <strong>"GitHub"</strong></li>
+    <li>Click <strong>"Authenticate"</strong> and sign in to your GitHub account</li>
+    <li>Authorize Cloud Build to access your repositories</li>
+    <li>Select your repository: <code>your-username/meeting-notes-generator</code></li>
+    <li>Select the branch: <code>main</code> (or your default branch)</li>
+    <li>Click <strong>"NEXT"</strong></li>
+</ol>
+
+<br>
+<h4>10.2.4 Configure Build</h4>
+<ol>
+    <li>Build type: <strong>Dockerfile</strong></li>
+    <li>Source location: <code>/Dockerfile</code></li>
+    <li>Click <strong>"SAVE"</strong></li>
+</ol>
+
+<br>
+<h4>10.2.5 Configure Service</h4>
 <ul>
-    <li><strong>Service name:</strong> meeting-notes-transcriber</li>
+    <li><strong>Service name:</strong> meeting-notes-generator</li>
     <li><strong>Region:</strong> us-central1 (or your preferred region)</li>
     <li><strong>Authentication:</strong> Allow unauthenticated invocations ✓</li>
     <li><strong>CPU allocation:</strong> CPU is only allocated during request processing</li>
 </ul>
 
-<h4>10.2.5 Configure Container Settings</h4>
+<br>
+<h4>10.2.6 Configure Container Settings</h4>
 <p>Click <strong>"CONTAINER, VARIABLES & SECRETS, CONNECTIONS, SECURITY"</strong> to expand:</p>
 
 <p><strong>Container tab:</strong></p>
@@ -79,17 +98,20 @@
     <li><strong>Value:</strong> your-project-id</li>
 </ul>
 
-<h4>10.2.6 Deploy</h4>
+<br>
+<h4>10.2.7 Deploy</h4>
 <ol>
     <li>Review your settings</li>
     <li>Click <strong>"CREATE"</strong></li>
-    <li>Wait for deployment to complete (usually 1-2 minutes)</li>
+    <li>Cloud Build will automatically build your container from the repository</li>
+    <li>Wait for deployment to complete (usually 2-3 minutes for first deployment)</li>
 </ol>
 
-<h4>10.2.7 Access Your Application</h4>
+<br>
+<h4>10.2.8 Access Your Application</h4>
 <p>Once deployed, you'll see a URL at the top of the service details page:</p>
 <div class="code-block">
-    <pre><code>https://meeting-notes-transcriber-xxxxx.run.app</code></pre>
+    <pre><code>https://meeting-notes-generator-xxxxx.run.app</code></pre>
 </div>
 <p>Click it to open your deployed application!</p>
 
@@ -110,13 +132,13 @@
 <p><strong>View logs:</strong></p>
 <div class="code-block">
     <button class="copy-btn">Copy</button>
-    <pre><code>gcloud run services logs read meeting-notes-transcriber --region us-central1</code></pre>
+    <pre><code>gcloud run services logs read meeting-notes-generator --region us-central1</code></pre>
 </div>
 
 <p><strong>Update environment variables (CLI):</strong></p>
 <div class="code-block">
     <button class="copy-btn">Copy</button>
-    <pre><code>gcloud run services update meeting-notes-transcriber \
+    <pre><code>gcloud run services update meeting-notes-generator \
   --set-env-vars GOOGLE_CLOUD_PROJECT=new-project-id \
   --region us-central1</code></pre>
 </div>

@@ -1,10 +1,10 @@
-# Meeting Notes Transcriber
+# AI Meeting Notes Generator
 
 A minimalistic AI-powered web application that transforms meeting transcripts into structured, professional notes using Flask and Google Cloud Vertex AI.
 
 ## Features
 
-- **Smart Transcription**: Automatically analyzes meeting transcripts and generates structured notes
+- **Smart Analysis**: Automatically analyzes meeting transcripts and generates structured notes
 - **AI-Powered**: Uses Google Cloud Vertex AI to extract summaries, key points, action items, and decisions
 - **Modern UI**: Clean, responsive interface that works on all devices
 - **Cloud Ready**: Dockerized and ready to deploy on Google Cloud Run
@@ -151,7 +151,7 @@ gcloud services enable cloudbuild.googleapis.com run.googleapis.com
 gcloud builds submit --tag gcr.io/your-project-id/meeting-notes-app
 
 # Deploy to Cloud Run
-gcloud run deploy meeting-notes-transcriber \
+gcloud run deploy meeting-notes-generator \
   --image gcr.io/your-project-id/meeting-notes-app \
   --platform managed \
   --region us-central1 \
@@ -167,7 +167,7 @@ Replace:
 
 After deployment, you'll receive a URL like:
 ```
-https://meeting-notes-transcriber-xxxxx.run.app
+https://meeting-notes-generator-xxxxx.run.app
 ```
 
 Your app is now live!

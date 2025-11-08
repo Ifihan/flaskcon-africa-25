@@ -25,7 +25,12 @@ CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 --timeout 0 main:app</co
 <button class="expand-btn">Show More ▼</button>
 
 <br>
-<h3>9.2 Build the Container (Optional)</h3>
+<h3>9.2 Push Your Code to GitHub</h3>
+<p>Before deploying to Cloud Run, make sure to push your code to a GitHub repository. Cloud Run will build your container directly from the repository.</p>
+<p><strong>Note:</strong> If you haven't already, initialize a git repository, create a GitHub repository, and push your code.</p>
+
+<br>
+<h3>9.3 Build the Container (Optional)</h3>
 <p><strong>Note:</strong> This step is optional and requires Docker to be installed on your system. You can skip to the deployment step if you don't have Docker.</p>
 <div class="code-block">
     <button class="copy-btn">Copy</button>
@@ -33,7 +38,7 @@ CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 --timeout 0 main:app</co
 </div>
 
 <br>
-<h3>9.3 Test Locally (Optional)</h3>
+<h3>9.4 Test Locally (Optional)</h3>
 <p><strong>Note:</strong> This step is optional and requires Docker to be installed on your system.</p>
 <div class="code-block">
     <button class="copy-btn">Copy</button>

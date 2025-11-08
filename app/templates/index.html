@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meeting Notes Transcriber</title>
+    <title>AI Meeting Notes Generator</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -17,8 +17,8 @@
                     </svg>
                 </div>
                 <div class="header-text">
-                    <h1>Meeting Notes Transcriber</h1>
-                    <p class="subtitle">Transform your meeting transcripts into structured notes with AI</p>
+                    <h1>AI Meeting Notes Generator</h1>
+                    <p class="subtitle">Transform meeting transcripts into structured, professional notes with AI</p>
                 </div>
             </div>
         </header>
@@ -28,7 +28,7 @@
                 <div class="textarea-wrapper">
                     <textarea
                         id="transcript"
-                        placeholder="Paste or upload your meeting transcript...&#10;&#10;Example:&#10;John: Hey everyone, thanks for joining. Today we need to discuss the Q4 roadmap.&#10;Sarah: I think we should prioritize the mobile app redesign.&#10;John: Agreed. Let's make that our top priority. Sarah, can you lead that?&#10;Sarah: Sure, I'll put together a proposal by next Friday."
+                        placeholder="Paste or upload your meeting transcript...&#10;&#10;Example:&#10;Meeting with dev team - new student portal project&#10;tuesday 10am&#10;&#10;- sarah mentioned we need to finish the database schema by end of month&#10;- john raised concerns about authentication - thinking we should use oauth instead of building our own&#10;- budget approved!! 50k for initial phase&#10;- design mockups ready next week - ade will send them&#10;- launch date: tentatively march 15th but could slip if we hit issues&#10;- sarah volunteered to lead backend team&#10;- frontend: ade and chisom&#10;- decision: use react for frontend&#10;- action: sarah drafts technical requirements doc"
                         rows="12"
                     ></textarea>
                     <button class="upload-btn" id="uploadBtn" title="Upload file">
