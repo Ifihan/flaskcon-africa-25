@@ -1,0 +1,44 @@
+<h2>Step 2: Install Dependencies</h2>
+
+<br>
+<h3>2.1 Create a Virtual Environment</h3>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code># Create virtual environment
+python3 -m venv venv
+
+# Activate (Mac/Linux)
+source venv/bin/activate
+
+# Activate (Windows)
+venv\Scripts\activate</code></pre>
+</div>
+
+<br>
+<h3>2.2 Create requirements.txt</h3>
+<p>Create a file named <code>requirements.txt</code> with these dependencies:</p>
+
+<div class="code-block expandable collapsed">
+    <button class="copy-btn">Copy</button>
+    <pre><code>Flask==3.0.0
+google-cloud-aiplatform==1.38.1
+gunicorn==21.2.0
+python-dotenv==1.0.0
+Werkzeug==3.0.1</code></pre>
+</div>
+<button class="expand-btn">Show More ▼</button>
+
+<br>
+<h3>2.3 Install Packages</h3>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>pip install -r requirements.txt</code></pre>
+</div>
+
+<br>
+<h3>2.4 Verify Installation</h3>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>pip list | grep google-cloud-aiplatform</code></pre>
+</div>
+<p>You should see the google-cloud-aiplatform package listed.</p>

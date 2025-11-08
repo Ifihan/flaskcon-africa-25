@@ -1,0 +1,597 @@
+<h2>Step 7: Frontend Code</h2>
+<p>Now let's create the user interface with HTML, CSS, and JavaScript.</p>
+
+<br>
+<h3>6.1 Create app/templates/index.html</h3>
+<p>This file contains the main HTML structure with embedded JavaScript:</p>
+
+<div class="code-block expandable collapsed">
+    <button class="copy-btn">Copy</button>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Meeting Notes Transcriber&lt;/title&gt;
+    &lt;link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;header&gt;
+            &lt;div class="header-content"&gt;
+                &lt;div class="logo"&gt;
+                    &lt;svg width="48" height="48" viewBox="0 0 48 48" fill="none"&gt;
+                        &lt;rect width="48" height="48" rx="12" fill="#4a90e2"/&gt;
+                        &lt;path d="M14 18h20M14 24h20M14 30h12" stroke="white" stroke-width="3" stroke-linecap="round"/&gt;
+                    &lt;/svg&gt;
+                &lt;/div&gt;
+                &lt;div class="header-text"&gt;
+                    &lt;h1&gt;Meeting Notes Transcriber&lt;/h1&gt;
+                    &lt;p class="subtitle"&gt;Transform your meeting transcripts into structured notes with AI&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/header&gt;
+
+        &lt;main&gt;
+            &lt;div class="input-section"&gt;
+                &lt;div class="textarea-wrapper"&gt;
+                    &lt;textarea
+                        id="transcript"
+                        placeholder="Paste or upload your meeting transcript...&amp;#10;&amp;#10;Example:&amp;#10;John: Hey everyone, thanks for joining. Today we need to discuss the Q4 roadmap.&amp;#10;Sarah: I think we should prioritize the mobile app redesign.&amp;#10;John: Agreed. Let's make that our top priority. Sarah, can you lead that?&amp;#10;Sarah: Sure, I'll put together a proposal by next Friday."
+                        rows="12"
+                    &gt;&lt;/textarea&gt;
+                    &lt;button class="upload-btn" id="uploadBtn" title="Upload file"&gt;
+                        &lt;svg width="24" height="24" viewBox="0 0 24 24" fill="none"&gt;
+                            &lt;path d="M12 4v12M8 10l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;
+                            &lt;path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/&gt;
+                        &lt;/svg&gt;
+                    &lt;/button&gt;
+                    &lt;input type="file" id="fileInput" accept=".txt,.pdf,.docx" hidden&gt;
+                &lt;/div&gt;
+                &lt;div class="file-badge" id="fileBadge" style="display: none;"&gt;
+                    &lt;span class="file-name" id="fileName"&gt;&lt;/span&gt;
+                    &lt;button class="remove-badge" id="removeBadge"&gt;✕&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;button id="transcribeBtn" class="btn-primary"&gt;Generate Meeting Notes&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div id="loading" class="loading" style="display: none;"&gt;
+                &lt;div class="spinner"&gt;&lt;/div&gt;
+                &lt;p&gt;Analyzing transcript...&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div id="result" class="result-section" style="display: none;"&gt;
+                &lt;div class="result-header"&gt;
+                    &lt;h2&gt;Meeting Notes&lt;/h2&gt;
+                    &lt;button id="copyBtn" class="btn-secondary"&gt;Copy to Clipboard&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;div id="notes" class="notes-content"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div id="error" class="error-message" style="display: none;"&gt;&lt;/div&gt;
+        &lt;/main&gt;
+
+        &lt;footer&gt;
+            &lt;p&gt;Built with Flask &amp; Vertex AI | &lt;a href="https://github.com/ifihan/flaskcon-af-2025" target="_blank"&gt;View Tutorial&lt;/a&gt;&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        const transcriptInput = document.getElementById('transcript');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileBadge = document.getElementById('fileBadge');
+        const fileName = document.getElementById('fileName');
+        const removeBadge = document.getElementById('removeBadge');
+        const transcribeBtn = document.getElementById('transcribeBtn');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const notesDiv = document.getElementById('notes');
+        const errorDiv = document.getElementById('error');
+        const copyBtn = document.getElementById('copyBtn');
+
+        let currentFile = null;
+
+        // Upload button click
+        uploadBtn.addEventListener('click', () =&gt; {
+            fileInput.click();
+        });
+
+        // File selection
+        fileInput.addEventListener('change', (e) =&gt; {
+            if (e.target.files.length &gt; 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        // Remove file badge
+        removeBadge.addEventListener('click', () =&gt; {
+            currentFile = null;
+            fileInput.value = '';
+            fileBadge.style.display = 'none';
+            transcriptInput.value = '';
+        });
+
+        function handleFile(file) {
+            const validTypes = ['.txt', '.pdf', '.docx'];
+            const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+
+            if (!validTypes.includes(fileExt)) {
+                showError('Please upload a .txt, .pdf, or .docx file');
+                return;
+            }
+
+            currentFile = file;
+            fileName.textContent = file.name;
+            fileBadge.style.display = 'flex';
+
+            // Read file and populate textarea
+            const reader = new FileReader();
+            reader.onload = (e) =&gt; {
+                transcriptInput.value = e.target.result;
+            };
+            reader.onerror = () =&gt; {
+                showError('Failed to read file');
+            };
+            reader.readAsText(file);
+        }
+
+        transcribeBtn.addEventListener('click', async () =&gt; {
+            const transcript = transcriptInput.value.trim();
+
+            if (!transcript) {
+                showError('Please paste or upload a meeting transcript first.');
+                return;
+            }
+
+            // Hide previous results and errors
+            result.style.display = 'none';
+            errorDiv.style.display = 'none';
+            loading.style.display = 'block';
+            transcribeBtn.disabled = true;
+
+            try {
+                const response = await fetch('/transcribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ transcript })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to transcribe meeting');
+                }
+
+                // Convert markdown-style formatting to HTML
+                const formattedNotes = formatNotes(data.notes);
+                notesDiv.innerHTML = formattedNotes;
+                result.style.display = 'block';
+                loading.style.display = 'none';
+
+            } catch (error) {
+                showError(error.message);
+                loading.style.display = 'none';
+            } finally {
+                transcribeBtn.disabled = false;
+            }
+        });
+
+        copyBtn.addEventListener('click', () =&gt; {
+            const notesText = notesDiv.innerText;
+            navigator.clipboard.writeText(notesText).then(() =&gt; {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() =&gt; {
+                    copyBtn.textContent = originalText;
+                }, 2000);
+            });
+        });
+
+        function formatNotes(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '&lt;strong&gt;$1&lt;/strong&gt;')
+                .replace(/^- (.+)$/gm, '&lt;li&gt;$1&lt;/li&gt;')
+                .replace(/\n\n/g, '&lt;/p&gt;&lt;p&gt;')
+                .replace(/^(.+)$/gm, (match) =&gt; {
+                    if (match.startsWith('&lt;li&gt;') || match.startsWith('&lt;strong&gt;')) {
+                        return match;
+                    }
+                    return match;
+                })
+                .split('\n')
+                .map(line =&gt; {
+                    if (line.startsWith('&lt;li&gt;')) {
+                        return line;
+                    } else if (line.trim()) {
+                        return `&lt;p&gt;${line}&lt;/p&gt;`;
+                    }
+                    return '';
+                })
+                .join('')
+                .replace(/(&lt;li&gt;.*&lt;\/li&gt;)/g, '&lt;ul&gt;$1&lt;/ul&gt;')
+                .replace(/&lt;\/ul&gt;\s*&lt;ul&gt;/g, '');
+        }
+
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            result.style.display = 'none';
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</div>
+<button class="expand-btn">Show More ▼</button>
+
+<br>
+<h3>6.2 Create app/static/css/style.css</h3>
+<p>This file contains all the styles for the application:</p>
+
+<div class="code-block expandable collapsed">
+    <button class="copy-btn">Copy</button>
+    <pre><code>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+    color: white;
+    padding: 40px 30px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    flex-shrink: 0;
+}
+
+.header-text h1 {
+    font-size: 2em;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 0.95em;
+    opacity: 0.85;
+    color: #e0e0e0;
+}
+
+main {
+    padding: 40px 30px;
+}
+
+.input-section {
+    margin-bottom: 30px;
+}
+
+/* Textarea Wrapper */
+.textarea-wrapper {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    padding: 16px 60px 16px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s;
+    color: #2c2c2c;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+textarea::placeholder {
+    color: #999;
+}
+
+.upload-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: #4a90e2;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.upload-btn:hover {
+    background: #357abd;
+    transform: scale(1.05);
+}
+
+.upload-btn:active {
+    transform: scale(0.95);
+}
+
+.file-badge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #e8f4ff;
+    border: 1px solid #4a90e2;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 0.9em;
+}
+
+.file-badge .file-name {
+    color: #2c2c2c;
+    font-weight: 500;
+}
+
+.remove-badge {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 1.1em;
+    cursor: pointer;
+    padding: 0 6px;
+    transition: color 0.2s;
+}
+
+.remove-badge:hover {
+    color: #c53030;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #4a90e2;
+    color: white;
+    width: 100%;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #357abd;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #f5f5f5;
+    color: #2c2c2c;
+    border: 1px solid #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background: #e8e8e8;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 20px;
+    border: 3px solid #f0f0f0;
+    border-top: 3px solid #4a90e2;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Results */
+.result-section {
+    background: #fafafa;
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 30px;
+    border: 1px solid #e0e0e0;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.result-header h2 {
+    color: #2c2c2c;
+    font-size: 1.4em;
+    font-weight: 600;
+}
+
+.notes-content {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 3px solid #4a90e2;
+}
+
+.notes-content p {
+    margin-bottom: 15px;
+    color: #2c2c2c;
+}
+
+.notes-content strong {
+    color: #2c2c2c;
+    font-size: 1.1em;
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.notes-content ul {
+    margin-left: 0;
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.notes-content li {
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #4a4a4a;
+}
+
+.notes-content li:before {
+    content: "•";
+    color: #4a90e2;
+    font-weight: bold;
+    position: absolute;
+    left: 5px;
+}
+
+/* Error */
+.error-message {
+    background: #fff5f5;
+    color: #c53030;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 3px solid #c53030;
+    margin-top: 20px;
+}
+
+/* Footer */
+footer {
+    background: #fafafa;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9em;
+    border-top: 1px solid #e0e0e0;
+}
+
+footer a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 30px 20px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .header-text h1 {
+        font-size: 1.6em;
+    }
+
+    main {
+        padding: 30px 20px;
+    }
+
+    textarea {
+        padding-right: 16px;
+    }
+
+    .upload-btn {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .result-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .btn-secondary {
+        width: 100%;
+    }
+}</code></pre>
+</div>
+<button class="expand-btn">Show More ▼</button>
+
+<br>
+<h3>Key Features</h3>
+<ul>
+    <li><strong>Single textarea input</strong> - Users can paste or upload transcripts</li>
+    <li><strong>Upload button</strong> - Positioned in top-right corner of textarea</li>
+    <li><strong>File badge</strong> - Shows selected file with remove option</li>
+    <li><strong>Real-time processing</strong> - Loading spinner during AI analysis</li>
+    <li><strong>Formatted output</strong> - Converts AI response to styled HTML</li>
+    <li><strong>Copy to clipboard</strong> - One-click copy functionality</li>
+    <li><strong>Responsive design</strong> - Works on mobile and desktop</li>
+    <li><strong>Blue accent color</strong> - #4a90e2 for buttons and highlights</li>
+</ul>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Notes Transcriber - Codelab</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Meeting Notes Transcriber</h1>
+            <p class="subtitle">Build an AI-powered meeting notes app with Flask and Vertex AI</p>
+            <div class="duration">
+                <span>⏱️ Estimated time: 25 minutes</span>
+                <span class="timer" id="timer">00:00</span>
+            </div>
+        </header>
+
+        <div class="page-content" id="pageContent">
+            <div class="loading-step">
+                <div class="spinner"></div>
+                <p>Loading...</p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Previous</button>
+            <span class="page-counter"><span id="currentPage">1</span> / <span id="totalPages">12</span></span>
+            <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next →</button>
+        </div>
+
+        <footer class="codelab-footer">
+            <p>Built with Flask & Vertex AI for <strong>FlaskCon Africa 2025</strong></p>
+            <p class="footer-links">
+                <a href="https://github.com/ifihan/flaskcon-af-2025" target="_blank" rel="noopener">GitHub</a> •
+                <a href="https://github.com/ifihan" target="_blank" rel="noopener">@ifihan</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

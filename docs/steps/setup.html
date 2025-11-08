@@ -1,0 +1,44 @@
+<h2>Step 1: Set Up Your Environment</h2>
+<p>First, let's create a Google Cloud project and enable the required APIs.</p>
+
+<br>
+<h3>1.1 Create a Google Cloud Project</h3>
+<p>Visit the <a href="https://console.cloud.google.com" target="_blank" rel="noopener">Google Cloud Console</a> and create a new project.</p>
+
+<br>
+<h3>1.2 Enable Vertex AI API</h3>
+<p>You can enable the Vertex AI API in two ways:</p>
+
+<br>
+<h4>Method 1: Via Google Cloud Console (UI)</h4>
+<ol>
+    <li>Go to <a href="https://console.cloud.google.com/apis/library/aiplatform.googleapis.com" target="_blank" rel="noopener">Vertex AI API</a> in the Google Cloud Console</li>
+    <li>Make sure your project is selected in the top dropdown</li>
+    <li>Click the <strong>"ENABLE"</strong> button</li>
+    <li>Wait for the API to be enabled (takes a few seconds)</li>
+</ol>
+
+<br>
+
+<h4>Method 2: Via gcloud CLI</h4>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud services enable aiplatform.googleapis.com</code></pre>
+</div>
+<p>This command will enable the Vertex AI API for your current project.</p>
+
+<br>
+<h3>1.3 Set Up Authentication</h3>
+<p>For local development, set up Application Default Credentials:</p>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud auth application-default login</code></pre>
+</div>
+
+<br>
+<h3>1.4 Create Project Directory</h3>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>mkdir meeting-notes-transcriber
+cd meeting-notes-transcriber</code></pre>
+</div>

@@ -1,0 +1,32 @@
+<h2>Step 6: Understanding Vertex AI Integration</h2>
+
+<br>
+<h3>How It Works</h3>
+<p>The application uses Vertex AI's Gemini model to analyze meeting transcripts through a structured prompt.</p>
+
+<br>
+<h3>Key Code</h3>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>import vertexai
+from vertexai.preview.generative_models import GenerativeModel
+
+# Initialize Vertex AI
+vertexai.init(project=project_id, location=location)
+model = GenerativeModel('gemini-2.5-flash')
+
+# Generate content
+response = model.generate_content(prompt)
+meeting_notes = response.text</code></pre>
+</div>
+
+<br>
+<h3>The Prompt</h3>
+<p>The prompt is carefully crafted to extract structured information from the transcript. It instructs the AI to format notes with:</p>
+<ul>
+    <li>Meeting Summary</li>
+    <li>Key Points</li>
+    <li>Action Items</li>
+    <li>Decisions Made</li>
+    <li>Next Steps</li>
+</ul>

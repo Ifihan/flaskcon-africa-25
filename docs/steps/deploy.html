@@ -1,0 +1,128 @@
+<h2>Step 10: Deploy to Google Cloud Run</h2>
+<p>There are two ways to deploy your application to Cloud Run. Choose the method that works best for you.</p>
+
+<br>
+<h3>Method 1: Deploy via gcloud CLI</h3>
+
+<h4>10.1.1 Build and Push Container</h4>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/meeting-notes-app</code></pre>
+</div>
+<p><strong>Note:</strong> Replace YOUR_PROJECT_ID with your actual project ID.</p>
+
+<h4>10.1.2 Deploy to Cloud Run</h4>
+<div class="code-block expandable collapsed">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud run deploy meeting-notes-transcriber \
+  --image gcr.io/YOUR_PROJECT_ID/meeting-notes-app \
+  --platform managed \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --set-env-vars GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID \
+  --memory 512Mi \
+  --cpu 1</code></pre>
+</div>
+<button class="expand-btn">Show More ▼</button>
+
+<h4>10.1.3 Get Your URL</h4>
+<p>After deployment, the CLI will output a URL like:</p>
+<div class="code-block">
+    <pre><code>https://meeting-notes-transcriber-xxxxx.run.app</code></pre>
+</div>
+
+<hr style="margin: 40px 0; border: none; border-top: 2px solid #e0e0e0;">
+
+<br>
+<h3>Method 2: Deploy via Cloud Run UI</h3>
+
+<h4>10.2.1 Build Container Image</h4>
+<p>First, build and push your container to Google Container Registry:</p>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/meeting-notes-app</code></pre>
+</div>
+
+<h4>10.2.2 Open Cloud Run Console</h4>
+<p>Visit the <a href="https://console.cloud.google.com/run" target="_blank" rel="noopener">Cloud Run Console</a></p>
+
+<h4>10.2.3 Create New Service</h4>
+<ol>
+    <li>Click <strong>"CREATE SERVICE"</strong></li>
+    <li>Select <strong>"Deploy one revision from an existing container image"</strong></li>
+    <li>Click <strong>"SELECT"</strong> and choose your image: <code>gcr.io/YOUR_PROJECT_ID/meeting-notes-app</code></li>
+</ol>
+
+<h4>10.2.4 Configure Service</h4>
+<ul>
+    <li><strong>Service name:</strong> meeting-notes-transcriber</li>
+    <li><strong>Region:</strong> us-central1 (or your preferred region)</li>
+    <li><strong>Authentication:</strong> Allow unauthenticated invocations ✓</li>
+    <li><strong>CPU allocation:</strong> CPU is only allocated during request processing</li>
+</ul>
+
+<h4>10.2.5 Configure Container Settings</h4>
+<p>Click <strong>"CONTAINER, VARIABLES & SECRETS, CONNECTIONS, SECURITY"</strong> to expand:</p>
+
+<p><strong>Container tab:</strong></p>
+<ul>
+    <li><strong>Memory:</strong> 512 MiB</li>
+    <li><strong>CPU:</strong> 1</li>
+    <li><strong>Request timeout:</strong> 300 seconds</li>
+    <li><strong>Container port:</strong> 8080</li>
+</ul>
+
+<p><strong>Variables & Secrets tab:</strong></p>
+<ul>
+    <li>Add environment variable:</li>
+    <li><strong>Name:</strong> GOOGLE_CLOUD_PROJECT</li>
+    <li><strong>Value:</strong> your-project-id</li>
+</ul>
+
+<h4>10.2.6 Deploy</h4>
+<ol>
+    <li>Review your settings</li>
+    <li>Click <strong>"CREATE"</strong></li>
+    <li>Wait for deployment to complete (usually 1-2 minutes)</li>
+</ol>
+
+<h4>10.2.7 Access Your Application</h4>
+<p>Once deployed, you'll see a URL at the top of the service details page:</p>
+<div class="code-block">
+    <pre><code>https://meeting-notes-transcriber-xxxxx.run.app</code></pre>
+</div>
+<p>Click it to open your deployed application!</p>
+
+<hr style="margin: 40px 0; border: none; border-top: 2px solid #e0e0e0;">
+
+<br>
+<h3>Verify Deployment</h3>
+<p>Test your deployed application by:</p>
+<ol>
+    <li>Opening the provided URL</li>
+    <li>Pasting a sample meeting transcript</li>
+    <li>Clicking "Generate Meeting Notes"</li>
+    <li>Verifying the AI generates structured notes</li>
+</ol>
+
+<br>
+<h3>Managing Your Deployment (Optional)</h3>
+<p><strong>View logs:</strong></p>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud run services logs read meeting-notes-transcriber --region us-central1</code></pre>
+</div>
+
+<p><strong>Update environment variables (CLI):</strong></p>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud run services update meeting-notes-transcriber \
+  --set-env-vars GOOGLE_CLOUD_PROJECT=new-project-id \
+  --region us-central1</code></pre>
+</div>
+
+<p><strong>Update via UI:</strong> Go to the service → Edit & Deploy New Revision → Update variables</p>
+
+<p style="text-align: center; margin-top: 40px; font-size: 1.2em; color: #4a90e2;">
+    🎉 Your app is now live on Cloud Run!
+</p>

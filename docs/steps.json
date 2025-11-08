@@ -1,0 +1,62 @@
+[
+  {
+    "id": 0,
+    "title": "Welcome",
+    "file": "steps/welcome.html"
+  },
+  {
+    "id": 1,
+    "title": "Setup Environment",
+    "file": "steps/setup.html"
+  },
+  {
+    "id": 2,
+    "title": "Install Dependencies",
+    "file": "steps/install.html"
+  },
+  {
+    "id": 3,
+    "title": "Configure Environment",
+    "file": "steps/configure.html"
+  },
+  {
+    "id": 4,
+    "title": "Project Structure",
+    "file": "steps/structure.html"
+  },
+  {
+    "id": 5,
+    "title": "Flask Application Code",
+    "file": "steps/flask-code.html"
+  },
+  {
+    "id": 6,
+    "title": "Vertex AI Integration",
+    "file": "steps/vertexai.html"
+  },
+  {
+    "id": 7,
+    "title": "Frontend Code",
+    "file": "steps/frontend.html"
+  },
+  {
+    "id": 8,
+    "title": "Run Locally",
+    "file": "steps/run-local.html"
+  },
+  {
+    "id": 9,
+    "title": "Containerize with Docker",
+    "file": "steps/docker.html"
+  },
+  {
+    "id": 10,
+    "title": "Deploy to Cloud Run",
+    "file": "steps/deploy.html"
+  },
+  {
+    "id": 11,
+    "title": "Congratulations!",
+    "file": "steps/complete.html"
+  }
+]

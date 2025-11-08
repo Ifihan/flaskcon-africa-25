@@ -1,0 +1,56 @@
+<h2>Step 3: Configure Environment Variables</h2>
+
+<br>
+<h3>3.1 Get Your Google Cloud Project ID</h3>
+<p>You need your Google Cloud Project ID. You can find it in two ways:</p>
+
+<br>
+<h4>Method 1: Via Google Cloud Console (UI)</h4>
+<ol>
+    <li>Go to <a href="https://console.cloud.google.com" target="_blank" rel="noopener">Google Cloud Console</a></li>
+    <li>Click on the project dropdown at the top of the page</li>
+    <li>Your project ID is shown next to the project name</li>
+    <li>Copy the <strong>Project ID</strong> (not the Project Name)</li>
+</ol>
+
+<br>
+<h4>Method 2: Via gcloud CLI</h4>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>gcloud config get-value project</code></pre>
+</div>
+<p>This command will output your current project ID.</p>
+
+<br>
+<h3>3.2 Create .env File</h3>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code># Create .env file
+touch .env</code></pre>
+</div>
+
+<br>
+<h3>3.3 Add Configuration</h3>
+<p>Open <code>.env</code> and add your Google Cloud project information:</p>
+
+<div class="code-block expandable collapsed">
+    <button class="copy-btn">Copy</button>
+    <pre><code>GOOGLE_CLOUD_PROJECT=your-project-id
+GOOGLE_CLOUD_LOCATION=us-central1
+PORT=8080</code></pre>
+</div>
+<button class="expand-btn">Show More ▼</button>
+
+<p><strong>Note:</strong> Replace <code>your-project-id</code> with the Project ID you copied in step 3.1.</p>
+
+<br>
+<h3>3.4 Create .gitignore</h3>
+<p>Make sure to never commit your .env file:</p>
+
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>.env
+__pycache__/
+*.pyc
+venv/</code></pre>
+</div>

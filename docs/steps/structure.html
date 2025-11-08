@@ -1,0 +1,43 @@
+<h2>Step 4: Project Structure</h2>
+
+<br>
+<h3>4.1 Create Directory Structure</h3>
+<p>Run this command to create all necessary directories and files:</p>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>mkdir -p app/templates app/static/css && \
+touch app/__init__.py app/routes.py app/static/css/style.css app/templates/index.html main.py requirements.txt .env Dockerfile</code></pre>
+</div>
+
+<br>
+<h3>4.2 Final Structure</h3>
+<p>After creating all files, your project should look like this:</p>
+
+<div class="code-block">
+    <pre><code>meeting-notes-transcriber/
+├── app/
+│   ├── __init__.py
+│   ├── routes.py
+│   ├── static/
+│   │   └── css/
+│   │       └── style.css
+│   └── templates/
+│       └── index.html
+├── main.py
+├── requirements.txt
+├── .env
+└── Dockerfile</code></pre>
+</div>
+
+<br>
+<h3>Key Components</h3>
+<ul>
+    <li><code>main.py</code> - Application entry point</li>
+    <li><code>app/__init__.py</code> - Flask app factory</li>
+    <li><code>app/routes.py</code> - API endpoints and Vertex AI integration</li>
+    <li><code>app/templates/</code> - HTML files (created in next step)</li>
+    <li><code>app/static/</code> - CSS files (created in next step)</li>
+    <li><code>Dockerfile</code> - Container configuration</li>
+</ul>
+
+<p><strong>Note:</strong> We'll create the frontend files (HTML and CSS) in the next steps.</p>

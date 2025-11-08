@@ -1,0 +1,43 @@
+<h2>Step 9: Containerize with Docker</h2>
+
+<br>
+<h3>9.1 Create Dockerfile</h3>
+<p>Create a file named <code>Dockerfile</code> in the project root:</p>
+
+<div class="code-block expandable collapsed">
+    <button class="copy-btn">Copy</button>
+    <pre><code>FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+EXPOSE 8080
+
+ENV PYTHONUNBUFFERED=1
+ENV PORT=8080
+
+CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 --timeout 0 main:app</code></pre>
+</div>
+<button class="expand-btn">Show More ▼</button>
+
+<br>
+<h3>9.2 Build the Container (Optional)</h3>
+<p><strong>Note:</strong> This step is optional and requires Docker to be installed on your system. You can skip to the deployment step if you don't have Docker.</p>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>docker build -t meeting-notes-app .</code></pre>
+</div>
+
+<br>
+<h3>9.3 Test Locally (Optional)</h3>
+<p><strong>Note:</strong> This step is optional and requires Docker to be installed on your system.</p>
+<div class="code-block">
+    <button class="copy-btn">Copy</button>
+    <pre><code>docker run -p 8080:8080 \
+  -e GOOGLE_CLOUD_PROJECT=your-project-id \
+  meeting-notes-app</code></pre>
+</div>
